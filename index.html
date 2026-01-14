@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Residra — Der faire Weg zur Wohnung</title>
+  <meta name="description" content="Residra standardisiert Mietbewerbungen zu Prepared/Verified Profilen. Kein Wohnungsportal." />
+
+  <style>
+    :root{
+      --accent: #ff5a3c;
+      --accent2:#ff6e55;
+      --ink: #0f172a;
+      --muted: rgba(15,23,42,.70);
+      --line: rgba(15,23,42,.10);
+      --card: #ffffff;
+      --bg: #ffffff;
+      --shadow: 0 18px 55px rgba(0,0,0,.18);
+      --shadow2: 0 12px 28px rgba(0,0,0,.12);
+      --r12: 12px;
+      --r16: 16px;
+      --r22: 22px;
+      --maxw: 1180px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x:hidden;
+    }
+    a{ color:inherit; text-decoration:none; }
+
+    /* ================= Scroll Reveal ================= */
+    .reveal{
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .55s ease, transform .55s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ opacity:1; transform:none; transition:none; }
+    }
+
+    /* ================= HERO ================= */
+    .hero{
+      min-height: 78vh;
+      position: relative;
+      display:grid;
+      place-items:center;
+      padding: 96px 18px 72px;
+      background:#000;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.40)),
+        url("https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=2400&q=80");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      filter: saturate(1.05) contrast(1.03);
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(900px 520px at 50% 35%, rgba(255,255,255,.14), transparent 62%);
+      pointer-events:none;
+    }
+
+    .top{
+      position:absolute;
+      top: 18px;
+      left: 0; right: 0;
+      z-index: 10;
+    }
+    .top-inner{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color:white;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:860;
+      letter-spacing:.2px;
+      text-shadow: 0 12px 28px rgba(0,0,0,.28);
+    }
+    .logo{
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: radial-gradient(70% 70% at 35% 30%, rgba(255,90,60,.95), rgba(255,90,60,0) 60%),
+                  radial-gradient(70% 70% at 70% 25%, rgba(255,140,110,.75), rgba(255,140,110,0) 60%),
+                  rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .top-links{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .top-links a{
+      color: rgba(255,255,255,.88);
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .top-links a:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.16);
+      border-color: rgba(255,255,255,.30);
+    }
+
+    .centerCard{
+      position:relative;
+      z-index:2;
+      width:min(920px,94vw);
+      padding: 26px 22px 20px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.22);
+      border: 1px solid rgba(255,255,255,.30);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align:center;
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+    }
+    .title{
+      margin:0;
+      font-size: clamp(42px, 5vw, 64px);
+      color: rgba(255,255,255,.96);
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.05;
+      text-shadow: 0 18px 40px rgba(0,0,0,.40);
+    }
+    .subtitle{
+      color: rgba(255,255,255,.86);
+      margin: 8px 0 14px;
+      font-size: 16px;
+      text-shadow: 0 10px 24px rgba(0,0,0,.30);
+    }
+
+    /* Tabs (orange/white like your old hero) */
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin: 10px 0 14px;
+    }
+    .tab{
+      appearance:none;
+      cursor:pointer;
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(255,255,255,.88);
+      color: rgba(255,90,60,.95);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      min-width: 118px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.14);
+      transition: transform .12s ease, background .12s ease;
+    }
+    .tab:hover{ transform: translateY(-1px); background: rgba(255,255,255,.94); }
+    .tab.active{
+      background: rgba(255,255,255,.98);
+      color: rgba(255,90,60,1);
+      border-color: rgba(255,255,255,.72);
+    }
+
+    /* Filters (orange blocks + white search button) */
+    .filters{
+      display:grid;
+      grid-template-columns: 1.05fr 1.05fr .9fr .9fr auto;
+      gap: 10px;
+      align-items:center;
+      justify-content:center;
+      margin-top: 6px;
+    }
+    .fSel{
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255,90,60,.92);
+      border: 1px solid rgba(255,255,255,.45);
+      box-shadow: 0 14px 34px rgba(0,0,0,.14);
+      display:flex;
+      align-items:center;
+      padding: 0 10px;
+    }
+    .fSel select{
+      width:100%;
+      height: 44px;
+      border:0;
+      background: transparent;
+      color: rgba(255,255,255,.95);
+      font-size: 14px;
+      outline:none;
+      appearance:none;
+      -webkit-appearance:none;
+      cursor:pointer;
+    }
+    .fSel option{ color: var(--ink); }
+
+    .btnSearch{
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(255,255,255,.92);
+      color: rgba(255,90,60,.98);
+      font-weight: 900;
+      letter-spacing: .1px;
+      cursor:pointer;
+      box-shadow: 0 14px 34px rgba(0,0,0,.14);
+      transition: transform .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .btnSearch:hover{ transform: translateY(-1px); background: rgba(255,255,255,.98); }
+
+    .heroFine{
+      font-size: 12.8px;
+      color: rgba(255,255,255,.84);
+      margin-top: 12px;
+      line-height: 1.55;
+      text-shadow: 0 8px 20px rgba(0,0,0,.28);
+      max-width: 82ch;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    /* ========= Sections ========= */
+    .section{ padding: 96px 18px; }
+    .wrap{
+      max-width: var(--maxw);
+      margin:0 auto;
+    }
+    .kicker{
+      color: var(--accent);
+      font-weight: 900;
+      text-align:center;
+      margin-bottom:6px;
+      letter-spacing:.2px;
+    }
+    h2{
+      text-align:center;
+      font-size: clamp(28px, 3.2vw, 44px);
+      margin: 0 0 14px;
+      letter-spacing: -0.8px;
+    }
+    .hint{
+      text-align:center;
+      color: var(--muted);
+      max-width: 90ch;
+      margin: 0 auto 34px;
+      line-height: 1.65;
+      font-size: 14.8px;
+    }
+
+    /* ========= Properties (example listings) ========= */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 4;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(15,23,42,.10);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      min-height: 320px;
+      display:flex;
+      flex-direction:column;
+    }
+    .img{
+      height: 178px;
+      background-size: cover;
+      background-position:center;
+      position:relative;
+    }
+    .badgeRent{
+      position:absolute;
+      top: 12px; left: 12px;
+      background: rgba(255,90,60,.95);
+      color:white;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      box-shadow: 0 12px 26px rgba(0,0,0,.16);
+    }
+    .heart{
+      position:absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      display:grid; place-items:center;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.50);
+      background: rgba(0,0,0,.22);
+      color: rgba(255,255,255,.92);
+      cursor:pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform .12s ease, background .12s ease;
+    }
+    .heart:hover{ transform: translateY(-1px); background: rgba(0,0,0,.30); }
+    .body{
+      padding: 14px 14px 16px;
+      display:grid;
+      gap: 8px;
+    }
+    .t{
+      margin:0;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      font-size: 16px;
+    }
+    .meta{
+      color: var(--muted);
+      font-size: 13.5px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .row{
+      margin-top: 2px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .price{
+      font-weight: 950;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .pill{
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.04);
+      color: rgba(15,23,42,.78);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      white-space:nowrap;
+    }
+
+    .strip{
+      margin-top: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,90,60,.10), rgba(255,255,255,1));
+      border: 1px solid rgba(255,90,60,.22);
+      padding: 14px 14px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.06);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .strip strong{ font-size: 14px; letter-spacing:.1px; }
+    .strip p{
+      margin: 6px 0 0;
+      color: rgba(15,23,42,.74);
+      max-width: 92ch;
+      line-height: 1.55;
+      font-size: 13.5px;
+    }
+    .strip .mini{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .mini a{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(255,255,255,.95);
+      color: rgba(15,23,42,.88);
+      font-size: 13px;
+      transition: transform .12s ease;
+    }
+    .mini a:hover{ transform: translateY(-1px); }
+
+    /* ========= Process (modern) ========= */
+    .processSection{
+      padding: 96px 18px;
+      background:
+        radial-gradient(900px 520px at 50% 0%, rgba(255,90,60,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,90,60,.06), rgba(255,255,255,1));
+      border-top: 1px solid rgba(15,23,42,.06);
+      border-bottom: 1px solid rgba(15,23,42,.06);
+    }
+    .processGrid{
+      display:grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 26px;
+      align-items: start;
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+    .stepsCol{
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.06);
+      padding: 18px;
+    }
+    .stepCard{
+      display:flex;
+      gap:12px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(15,23,42,.08);
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 10px 24px rgba(0,0,0,.05);
+    }
+    .stepCard + .stepCard{ margin-top: 12px; }
+    .stepNr{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      font-weight: 950;
+      color: rgba(255,255,255,.96);
+      background: rgba(255,90,60,.95);
+      box-shadow: 0 14px 26px rgba(255,90,60,.18);
+      flex: 0 0 auto;
+    }
+    .stepBody h3{
+      margin: 0 0 4px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .stepBody p{
+      margin:0;
+      color: rgba(15,23,42,.68);
+      line-height: 1.55;
+      font-size: 13.8px;
+    }
+    .visualCol{
+      position: sticky;
+      top: 24px;
+    }
+    .mockup{
+      border-radius: 26px;
+      overflow:hidden;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.90);
+      box-shadow: 0 26px 70px rgba(0,0,0,.14);
+    }
+    .mockTop{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: rgba(255,255,255,.92);
+    }
+    .dots{ display:flex; gap:6px; align-items:center; }
+    .dot{
+      width:10px;height:10px;border-radius:99px;
+      background: rgba(15,23,42,.14);
+    }
+    .dot.on{
+      background: rgba(255,90,60,.95);
+      box-shadow: 0 0 0 4px rgba(255,90,60,.14);
+    }
+    .mockTitle{
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      color: rgba(15,23,42,.90);
+      font-size: 13.5px;
+    }
+    .mockBody{
+      position:relative;
+      height: 420px;
+      background: #000;
+    }
+    .mockSlide{
+      position:absolute;
+      inset:0;
+      opacity:0;
+      transition: opacity .55s ease;
+      background-size: cover;
+      background-position:center;
+      filter: saturate(1.03) contrast(1.02);
+    }
+    .mockSlide.on{ opacity:1; }
+    .mockOverlay{
+      position:absolute;
+      inset:auto 0 0 0;
+      padding: 14px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.58));
+      color: rgba(255,255,255,.94);
+    }
+    .mockOverlay strong{
+      display:block;
+      font-size: 14px;
+      letter-spacing: -0.2px;
+    }
+    .mockOverlay span{
+      display:block;
+      margin-top: 4px;
+      font-size: 12.8px;
+      color: rgba(255,255,255,.82);
+      line-height: 1.45;
+    }
+
+    /* ========= Features slider grid ========= */
+    .featureSlides{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .featureSlide{
+      grid-column: span 4;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(15,23,42,.10);
+      box-shadow: var(--shadow2);
+      padding: 16px;
+      min-height: 220px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      position:relative;
+      overflow:hidden;
+    }
+    .featureSlide::before{
+      content:"";
+      position:absolute;
+      inset:-2px -2px auto -2px;
+      height: 120px;
+      background: radial-gradient(420px 140px at 10% 10%, rgba(255,90,60,.16), transparent 55%);
+      pointer-events:none;
+    }
+    .featureSlide h3{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:-0.2px;
+      position:relative;
+      z-index:1;
+    }
+    .featureSlide p{
+      margin:0;
+      color: rgba(15,23,42,.70);
+      line-height: 1.55;
+      font-size: 13.8px;
+      position:relative;
+      z-index:1;
+    }
+    .featureBtn{
+      margin-top:auto;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,90,60,.28);
+      background: rgba(255,90,60,.10);
+      color: rgba(255,90,60,.98);
+      font-weight: 900;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      position:relative;
+      z-index:1;
+    }
+    .featureBtn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,90,60,.14);
+      border-color: rgba(255,90,60,.36);
+    }
+
+    /* ========= Trust ========= */
+    .trustGrid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .trustCard{
+      grid-column: span 4;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(15,23,42,.10);
+      box-shadow: var(--shadow2);
+      padding: 16px;
+      min-height: 200px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .trustCard h3{ margin:0; font-size:16px; letter-spacing:-0.2px; }
+    .trustCard p{ margin:0; color: rgba(15,23,42,.70); line-height:1.55; font-size:13.8px; }
+
+    /* ========= Modal ========= */
+    dialog.modal{
+      border:0;
+      padding:0;
+      width:min(720px, 92vw);
+      border-radius: 18px;
+      box-shadow: 0 26px 90px rgba(0,0,0,.32);
+      background: rgba(255,255,255,.94);
+    }
+    dialog.modal::backdrop{
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modalInner{ padding: 16px; }
+    .modalHead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(15,23,42,.10);
+    }
+    .modalHead h3{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:-0.2px;
+      font-weight: 950;
+    }
+    .modalClose{
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.04);
+      color: rgba(15,23,42,.88);
+      font-weight: 800;
+      cursor:pointer;
+    }
+    .modalBody{ padding-top: 12px; }
+    .modalBody p{
+      margin:0 0 10px;
+      color: rgba(15,23,42,.72);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .modalBody ul{
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(15,23,42,.78);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width: 980px){
+      .filters{ grid-template-columns: 1fr 1fr; }
+      .btnSearch{ grid-column: span 2; }
+      .card{ grid-column: span 6; }
+      .featureSlide{ grid-column: span 6; }
+      .trustCard{ grid-column: span 6; }
+      .processGrid{ grid-template-columns: 1fr; }
+      .visualCol{ position: relative; top: 0; }
+      .mockBody{ height: 360px; }
+    }
+    @media (max-width: 640px){
+      .hero{ padding: 92px 14px 62px; }
+      .centerCard{ padding: 20px 14px 18px; border-radius: 22px; }
+      .tab{ min-width: 98px; }
+      .card{ grid-column: span 12; }
+      .featureSlide{ grid-column: span 12; }
+      .trustCard{ grid-column: span 12; }
+      h2{ font-size: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        Residra
+      </div>
+      <nav class="top-links" aria-label="Navigation">
+        <a href="#angebot">Beispiele</a>
+        <a href="#process">Ablauf</a>
+        <a href="#features">Funktionen</a>
+        <a href="#trust">Vertrauen</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="centerCard reveal in" role="region" aria-label="Hero Karte">
+    <h1 class="title">Residra</h1>
+    <div class="subtitle">Der faire Weg zur Wohnung — für alle.</div>
+
+    <div class="tabs" role="tablist" aria-label="Modus">
+      <button class="tab active" id="tabM" type="button" role="tab" aria-selected="true">Mieten</button>
+      <button class="tab" id="tabV" type="button" role="tab" aria-selected="false">Vermieten</button>
+      <button class="tab" id="tabH" type="button" role="tab" aria-selected="false">Hilfe</button>
+    </div>
+
+    <div class="filters" aria-label="Filter">
+      <div class="fSel">
+        <select id="selType" aria-label="Wohnungsart">
+          <option value="">Wohnungsart</option>
+          <option>Wohnung</option>
+          <option>WG-Zimmer</option>
+          <option>Haus</option>
+          <option>Mikroapartment</option>
+        </select>
+      </div>
+
+      <div class="fSel">
+        <select id="selCity" aria-label="Ort">
+          <option value="">Ort</option>
+          <option>Bremen</option>
+          <option>Hamburg</option>
+          <option>Berlin</option>
+          <option>Köln</option>
+          <option>München</option>
+        </select>
+      </div>
+
+      <div class="fSel">
+        <select id="selRooms" aria-label="Zimmer">
+          <option value="">Zimmer</option>
+          <option>1</option><option>2</option><option>3</option><option>4+</option>
+        </select>
+      </div>
+
+      <div class="fSel">
+        <select id="selPrice" aria-label="Preis">
+          <option value="">Preis</option>
+          <option>bis 600€</option>
+          <option>bis 900€</option>
+          <option>bis 1200€</option>
+          <option>1200€+</option>
+        </select>
+      </div>
+
+      <button class="btnSearch" id="btnSearch" type="button">Suchen</button>
+    </div>
+
+    <div class="heroFine" id="heroFine">
+      Hinweis: Diese “Suche” ist nur UI-Demo. Residra ist <b>kein Wohnungsportal</b>.
+      Das eigentliche Produkt ist ein <b>Prepared/Verified Profil</b> für Bewerbungen.
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <!-- ================= EXAMPLE LISTINGS ================= -->
+  <section id="angebot" class="section reveal" style="padding-top:64px;">
+    <div class="kicker">Beispiele</div>
+    <h2>Fühlt sich vertraut an — bleibt aber kein Portal</h2>
+    <p class="hint">
+      Dieser Bereich ist bewusst nur “Look & Feel”. Eure echte Message bleibt:
+      <b>Unprepared → Prepared → Verified</b>. Keine Rankings, keine Scores.
+    </p>
+
+    <div class="grid">
+      <article class="card reveal">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=1800&q=80');">
+          <div class="badgeRent">Zur Miete</div>
+          <button class="heart" type="button" aria-label="merken">♡</button>
+        </div>
+        <div class="body">
+          <p class="t">Modernes 2-Zimmer Apartment</p>
+          <div class="meta">📍 Bremen • 🛏️ 2 Zimmer • 📐 54 m²</div>
+          <div class="row">
+            <div class="price">780€ / Monat</div>
+            <span class="pill">Demo</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1560185127-6a8c0b8b1d4d?auto=format&fit=crop&w=1800&q=80');">
+          <div class="badgeRent">Zur Miete</div>
+          <button class="heart" type="button" aria-label="merken">♡</button>
+        </div>
+        <div class="body">
+          <p class="t">WG-Zimmer in zentraler Lage</p>
+          <div class="meta">📍 Bremen • 🛏️ 1 Zimmer • 📐 18 m²</div>
+          <div class="row">
+            <div class="price">420€ / Monat</div>
+            <span class="pill">Demo</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1800&q=80');">
+          <div class="badgeRent">Zur Miete</div>
+          <button class="heart" type="button" aria-label="merken">♡</button>
+        </div>
+        <div class="body">
+          <p class="t">3-Zimmer Altbau mit Balkon</p>
+          <div class="meta">📍 Bremen • 🛏️ 3 Zimmer • 📐 78 m²</div>
+          <div class="row">
+            <div class="price">980€ / Monat</div>
+            <span class="pill">Demo</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="strip reveal" style="margin-top:18px;">
+      <div>
+        <strong>Wichtig: Kein Portal.</strong>
+        <p>
+          Der Bereich ist nur “Vertrautheit”. Residra ist ein Prozess:
+          <b>Unterlagen strukturieren</b> → <b>Status</b> → <b>Link/PDF teilen</b>.
+          Keine Inserate, kein Ranking, keine Scores.
+        </p>
+      </div>
+      <div class="mini">
+        <a href="#process">✅ Ablauf</a>
+        <a href="#features">🧩 Funktionen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="processSection reveal" id="process">
+    <div class="kicker">So funktioniert Residra</div>
+    <h2>Ein klarer Prozess statt Chaos</h2>
+    <p class="hint">
+      Vermieter wollen keine PDFs vergleichen.
+      Residra macht Bewerbungen <b>lesbar, vergleichbar und fair</b>.
+    </p>
+
+    <div class="processGrid">
+      <div class="stepsCol reveal">
+        <div class="stepCard">
+          <div class="stepNr">1</div>
+          <div class="stepBody">
+            <h3>Mitgliederkonto</h3>
+            <p>Registrieren, Profil anlegen, alles an einem Ort.</p>
+          </div>
+        </div>
+
+        <div class="stepCard">
+          <div class="stepNr">2</div>
+          <div class="stepBody">
+            <h3>Unterlagen hochladen</h3>
+            <p>Einkommen, SCHUFA oder Alternativen, Referenzen.</p>
+          </div>
+        </div>
+
+        <div class="stepCard">
+          <div class="stepNr">3</div>
+          <div class="stepBody">
+            <h3>Status erhalten</h3>
+            <p><b>Prepared</b> oder <b>Verified</b> – ohne Bewertung.</p>
+          </div>
+        </div>
+
+        <div class="stepCard">
+          <div class="stepNr">4</div>
+          <div class="stepBody">
+            <h3>Weitergeben</h3>
+            <p>PDF oder Link direkt an Vermieter senden.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="visualCol reveal">
+        <div class="mockup" aria-label="Mockup Slideshow">
+          <div class="mockTop">
+            <div class="dots" aria-hidden="true">
+              <div class="dot on" id="d1"></div>
+              <div class="dot" id="d2"></div>
+              <div class="dot" id="d3"></div>
+            </div>
+            <div class="mockTitle">Residra-Profil Vorschau</div>
+          </div>
+          <div class="mockBody">
+            <div class="mockSlide on" id="s1" style="background-image:url('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="mockSlide" id="s2" style="background-image:url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="mockSlide" id="s3" style="background-image:url('https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1600&q=80');"></div>
+
+            <div class="mockOverlay">
+              <strong>Prepared / Verified — in Sekunden scanbar</strong>
+              <span>Checkmarks statt PDF-Chaos. Klarer Status. Kein Ranking.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section reveal" id="features" style="background:#fafafa; border-top:1px solid rgba(15,23,42,.06);">
+    <div class="kicker">Funktionen</div>
+    <h2>Alles, was ihr braucht — ohne Portal-Logik</h2>
+    <p class="hint">
+      Keine Pinnwand. Jede Funktion zahlt direkt auf <b>Prepared / Verified</b> ein.
+      Buttons öffnen kurze Erklärungen.
+    </p>
+
+    <div class="featureSlides">
+      <div class="featureSlide reveal">
+        <h3>🔐 Mitgliederbereich</h3>
+        <p>Dashboard mit Upload-Status, Dokumenten, PDF-Export & Share-Link.</p>
+        <button class="featureBtn" id="openMembers">Mehr erfahren</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>📂 Dokumentencheck</h3>
+        <p>Geführter Upload + Statuslogik statt E-Mail-Chaos.</p>
+        <button class="featureBtn" id="openChecks">So prüfen wir</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>🏷️ Status & Zertifikat</h3>
+        <p>Klares Ergebnis: <b>Prepared</b> oder <b>Verified</b>. Ohne Bewertung.</p>
+        <button class="featureBtn" id="openStatus">Status erklären</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>🗨️ Community-Forum</h3>
+        <p>Members-only Austausch für WG/Wohnungssuche, moderiert & privat.</p>
+        <button class="featureBtn" id="openForum">Forum ansehen</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>🤝 Referral-Programm</h3>
+        <p>Freunde einladen → Rabatt / Re-Check / Upgrade.</p>
+        <button class="featureBtn" id="openReferral">Empfehlungen</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>🧠 KI-Hilfe</h3>
+        <p>Texte verbessern, vereinfachen, übersetzen, Begriffe erklären.</p>
+        <button class="featureBtn" id="openAI">KI-Support</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>🏠 Vermieter-Anfrage</h3>
+        <p>Kein Marktplatz: Vermieter beschreibt Bedarf, ihr matched manuell.</p>
+        <button class="featureBtn" id="openLandlordForm">Anfrage</button>
+      </div>
+
+      <div class="featureSlide reveal">
+        <h3>🛠️ Team-Dashboard</h3>
+        <p>Intern: Checklisten, Notizen, Freigabe von Verified-Profilen.</p>
+        <button class="featureBtn" id="openTeamDash">Internes Tool</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST ================= -->
+  <section class="section reveal" id="trust">
+    <div class="kicker">Vertrauen & Transparenz</div>
+    <h2>Was wir tun – und was bewusst nicht</h2>
+    <p class="hint">
+      Residra grenzt sich klar von klassischen Portalen ab.
+    </p>
+
+    <div class="trustGrid">
+      <div class="trustCard reveal">
+        <h3>✅ So prüfen wir</h3>
+        <p>Plausibilitäts-Checks, keine Scores, keine Rankings.</p>
+        <button class="featureBtn" id="openHowWeCheck">Details</button>
+      </div>
+
+      <div class="trustCard reveal">
+        <h3>🚫 Kein Wohnungsportal</h3>
+        <p>Keine Inserate, kein Ranking, kein Algorithmus.</p>
+        <button class="featureBtn" id="openNoPortal">Warum?</button>
+      </div>
+
+      <div class="trustCard reveal">
+        <h3>🔒 Datenschutz</h3>
+        <p>DSGVO, Ablaufdaten, minimale Datenspeicherung.</p>
+        <button class="featureBtn" id="openPrivacy">Datenschutz</button>
+      </div>
+    </div>
+  </section>
+  <!-- ================= MODALS ================= -->
+
+  <dialog id="membersModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Mitgliederbereich</h3>
+        <button class="modalClose" onclick="closeModal('membersModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Basis von Residra: Profil, Uploads, Status & Export – alles an einem Ort.</p>
+        <ul>
+          <li>Profil & Dokumente</li>
+          <li>Status: Unprepared / Prepared / Verified</li>
+          <li>PDF-Export & Share-Link</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="checksModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Dokumenten- & Bewerbungscheck</h3>
+        <button class="modalClose" onclick="closeModal('checksModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Geführter Upload statt E-Mail-Chaos.</p>
+        <ul>
+          <li>Einkommensnachweis</li>
+          <li>SCHUFA oder Alternativen</li>
+          <li>Referenzen / Mietbescheinigung</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="statusModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Residra-Status</h3>
+        <button class="modalClose" onclick="closeModal('statusModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Ein klares Ergebnis – ohne Bewertung von Menschen.</p>
+        <ul>
+          <li><b>Prepared:</b> vollständig & strukturiert</li>
+          <li><b>Verified:</b> plus Checks bestanden</li>
+          <li>Kein Score, kein Ranking</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="forumModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Community-Forum (Members only)</h3>
+        <button class="modalClose" onclick="closeModal('forumModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Geschützter Austausch für WG- & Wohnungssuche.</p>
+        <ul>
+          <li>Kategorien + Stadt-Channels</li>
+          <li>Posten & Kommentieren</li>
+          <li>Moderiert, keine öffentlichen Kontaktdaten</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="refModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Referral-Programm</h3>
+        <button class="modalClose" onclick="closeModal('refModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Wachstum über Vertrauen: Freunde werben Freunde.</p>
+        <ul>
+          <li>Rabatt oder kostenloser Re-Check</li>
+          <li>Option: Upgrade Prepared → Verified</li>
+          <li>MVP: Referral-Codes + Stripe/Zapier</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="aiModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>KI-Hilfe</h3>
+        <button class="modalClose" onclick="closeModal('aiModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Support-Feature: KI hilft – ersetzt euch nicht.</p>
+        <ul>
+          <li>Texte verbessern & vereinfachen</li>
+          <li>Übersetzungen</li>
+          <li>Begriffe erklären (“Was ist SCHUFA?”)</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="landlordFormModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Vermieter-Anfrage</h3>
+        <button class="modalClose" onclick="closeModal('landlordFormModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Kein Marktplatz: Vermieter beschreibt Bedarf, Matching manuell im MVP.</p>
+        <ul>
+          <li>Objektart, Budget, Einzug, Anforderungen</li>
+          <li>Kontaktaufnahme ohne Chat-System</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="teamDashModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Internes Team-Dashboard</h3>
+        <button class="modalClose" onclick="closeModal('teamDashModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Interner Arbeitsbereich für Checks & Freigaben.</p>
+        <ul>
+          <li>Status-Übersicht</li>
+          <li>Checklisten + Notizen</li>
+          <li>Zertifikate freigeben</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="howWeCheckModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>So prüfen wir</h3>
+        <button class="modalClose" onclick="closeModal('howWeCheckModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Plausibilitäts-Checks statt Scoring.</p>
+        <ul>
+          <li>Vollständigkeit</li>
+          <li>Konsistenz</li>
+          <li>Aktualität (Ablaufdatum)</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="noPortalModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Kein Wohnungsportal</h3>
+        <button class="modalClose" onclick="closeModal('noPortalModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>Residra bewertet keine Menschen und zeigt keine Inserate.</p>
+        <ul>
+          <li>Keine Listings-Plattform</li>
+          <li>Kein Ranking / keine Prozentwerte</li>
+          <li>Nur: vollständig & optional geprüft</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="privacyModal" class="modal">
+    <div class="modalInner">
+      <div class="modalHead">
+        <h3>Datenschutz</h3>
+        <button class="modalClose" onclick="closeModal('privacyModal')">Schließen</button>
+      </div>
+      <div class="modalBody">
+        <p>DSGVO-konform, minimal, mit Ablaufdaten.</p>
+        <ul>
+          <li>Minimale Datenspeicherung</li>
+          <li>Klare Zugriffskontrolle</li>
+          <li>Profil-Gültigkeit (z.B. 30–60 Tage)</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="section" style="padding-top:40px;padding-bottom:40px;background:#0f172a;color:white">
+    <div class="wrap" style="text-align:center">
+      <strong>Residra</strong><br>
+      <small>Standardisierte Mietbewerbungen · Kein Wohnungsportal · Kein Ranking</small>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // ========== Modals ==========
+  function openModal(id){
+    const d = document.getElementById(id);
+    if(d) d.showModal();
+  }
+  function closeModal(id){
+    const d = document.getElementById(id);
+    if(d) d.close();
+  }
+  const bindOpen = (btnId, modalId) => {
+    const b = document.getElementById(btnId);
+    if(!b) return;
+    b.addEventListener('click', () => openModal(modalId));
+  };
+  bindOpen('openMembers','membersModal');
+  bindOpen('openChecks','checksModal');
+  bindOpen('openStatus','statusModal');
+  bindOpen('openForum','forumModal');
+  bindOpen('openReferral','refModal');
+  bindOpen('openAI','aiModal');
+  bindOpen('openLandlordForm','landlordFormModal');
+  bindOpen('openTeamDash','teamDashModal');
+  bindOpen('openHowWeCheck','howWeCheckModal');
+  bindOpen('openNoPortal','noPortalModal');
+  bindOpen('openPrivacy','privacyModal');
+
+  // ========== Hero Tabs Copy ==========
+  const tabM = document.getElementById('tabM');
+  const tabV = document.getElementById('tabV');
+  const tabH = document.getElementById('tabH');
+  const heroFine = document.getElementById('heroFine');
+
+  function setActive(active){
+    [tabM, tabV, tabH].forEach(btn => {
+      const on = btn === active;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    if(active === tabM){
+      heroFine.innerHTML =
+        "Hinweis: Diese “Suche” ist nur UI-Demo. Residra ist <b>kein Wohnungsportal</b>. Das eigentliche Produkt ist ein <b>Prepared/Verified Profil</b> für Bewerbungen.";
+    }
+    if(active === tabV){
+      heroFine.innerHTML =
+        "<b>Vermieten:</b> Vermieter bekommen eine <b>scanbare Kurzansicht</b> (Checkmarks + Status-Erklärung). Kein Ranking, kein Score.";
+    }
+    if(active === tabH){
+      heroFine.innerHTML =
+        "<b>Hilfe:</b> Welche Nachweise? Was bedeutet Prepared vs. Verified? Datenschutz & Gültigkeit (z.B. 60 Tage).";
+    }
+  }
+  tabM.addEventListener('click', () => setActive(tabM));
+  tabV.addEventListener('click', () => setActive(tabV));
+  tabH.addEventListener('click', () => setActive(tabH));
+
+  // ========== Heart toggle ==========
+  document.querySelectorAll('.heart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = (btn.textContent.trim() === "♡") ? "♥" : "♡";
+    });
+  });
+
+    // ========== Fake search feedback ==========
+  const btnSearch = document.getElementById('btnSearch');
+  if(btnSearch){
+    btnSearch.addEventListener('click', () => {
+      const t = document.getElementById('selType')?.value || "Wohnungsart";
+      const c = document.getElementById('selCity')?.value || "Ort";
+      const r = document.getElementById('selRooms')?.value || "Zimmer";
+      const p = document.getElementById('selPrice')?.value || "Preis";
+      alert(`Prototype-Suche:\n${t} • ${c} • ${r} • ${p}\n\n(keine echte Suche — nur UI)`);
+    });
+  }
+
+  // ========== Heart toggle ==========
+  document.querySelectorAll('.heart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = (btn.textContent.trim() === "♡") ? "♥" : "♡";
+    });
+  });
+
+  // ========== Process mockup slideshow ==========
+  const slides = [
+    { s: document.getElementById('s1'), d: document.getElementById('d1') },
+    { s: document.getElementById('s2'), d: document.getElementById('d2') },
+    { s: document.getElementById('s3'), d: document.getElementById('d3') },
+  ].filter(x => x.s && x.d);
+
+  let idx = 0;
+  if(slides.length){
+    setInterval(() => {
+      slides[idx].s.classList.remove('on');
+      slides[idx].d.classList.remove('on');
+
+      idx = (idx + 1) % slides.length;
+
+      slides[idx].s.classList.add('on');
+      slides[idx].d.classList.add('on');
+    }, 2600);
+  }
+
+  // ========== Scroll reveal ==========
+  const els = document.querySelectorAll('.reveal');
+
+  // Falls du irgendwo "reveal in" schon gesetzt hast: nicht nochmal animieren
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  els.forEach(el => {
+    if(el.classList.contains('in')) return;
+    io.observe(el);
+  });
+
+</script>
+
+</body>
+</html>
